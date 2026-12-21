@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التوأم الرقمي للعقبة</title>
+<meta name="claude:search" content="An interactive digital twin of Aqaba city that maps air pollution and noise from IoT sensor nodes. Visitors move a 24-hour clock, change wind, truck traffic and ships in port, and watch a heat map of PM2.5 or noise respond, with alerts against WHO limits. It also has a solar power sizing calculator and a system diagram, like a smart-city environmental monitoring dashboard. The page is in Arabic, right to left.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1720);--ink:light-dark(#10222d,#e6eef2);--mute:light-dark(#566874,#9db0bb);
+--line:light-dark(#dde5ea,#1f3442);--soft:light-dark(#f3f7f9,#10222e);
+--sea:#0b4a68;--sea2:#083a53;--sand:#f4ead9;--coral:#ff6a4d;--ok:#2fae8f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+h3{font-size:19px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+/* top bar */
+.top{background:var(--sea2);color:var(--sand)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
+.logo{font-weight:800;font-size:18px;text-decoration:none;flex:none}
+.logo span{color:var(--coral)}
+.top nav{display:flex;gap:4px;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}
+.top nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;opacity:.85}
+.top nav a:hover{background:#ffffff1a;opacity:1}
+.status{margin-inline-start:auto;font-size:14px;display:flex;align-items:center;gap:8px;flex:none}
+.dot{width:9px;height:9px;border-radius:50%;background:#f3c64a}
+.dot.live{background:#4fe0b0}
+@media(min-width:900px){.top{position:sticky;top:0;z-index:20}}
+@media(max-width:700px){.status{display:none}}
+
+/* hero */
+.hero{background:var(--sea);color:var(--sand);padding:28px 0 40px}
+.hgrid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.hgrid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}}
+.brand{margin:0 0 10px;font-size:15px;opacity:.85}
+.hero h1{font-size:clamp(30px,3.6vw,46px);font-weight:800;margin-bottom:12px}
+.lede{margin:0 0 18px;max-width:60ch;opacity:.9}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 6px}
+.fig b{display:block;font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.1}
+.fig small{display:block;font-size:13px;opacity:.8}
+.fig .k{font-size:14px;opacity:.85}
+.note{font-size:13px;opacity:.75;margin:6px 0 18px}
+.panel{background:#ffffff12;border-radius:14px;padding:16px;margin-bottom:14px}
+.clock{display:flex;align-items:center;gap:12px}
+.play{width:48px;height:48px;border-radius:50%;border:0;background:var(--coral);color:#fff;font-size:18px;flex:none}
+.clock input{flex:1}
+.tl{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;flex:none;width:4.2ch}
+.tl small{display:block;font-size:12px;font-weight:400;opacity:.75}
+input[type=range]{accent-color:var(--coral);height:44px}
+.seg{display:inline-flex;background:#00000033;border-radius:10px;padding:4px;margin-top:12px}
+.seg button{border:0;background:none;color:var(--sand);padding:10px 16px;border-radius:8px;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--sand);color:var(--sea2);font-weight:700}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+.ctl label{font-size:14px;display:block}
+.ctl label b{float:inline-end;font-weight:500}
+.ctl input[type=range]{display:block;width:100%}
+.ctl select{width:100%;min-height:44px;border-radius:8px;border:0;padding:0 10px;font-size:16px;background:var(--sand);color:var(--sea2)}
+.chk{display:flex!important;align-items:center;gap:10px;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--coral)}
+.ghost{border:1px solid #f4ead966;background:none;color:var(--sand);border-radius:8px;min-height:44px;padding:0 14px}
+.alerts{list-style:none;margin:0;padding:0}
+.alerts li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid #f4ead922;font-size:15px}
+.alerts li:first-child{border-top:0}
+.alerts i{font-style:normal;background:var(--coral);color:#fff;border-radius:6px;padding:1px 7px;font-size:13px;flex:none}
+.alerts .okk{background:var(--ok)}
+.ph{font-size:13px;opacity:.8;margin:0 0 6px}
+
+/* map */
+.mapbox{position:relative;aspect-ratio:3/4;width:min(100%,calc((100vh - 130px)*.75));min-width:min(100%,300px);margin-inline:auto;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px #0005}
+.mapbox>*{position:absolute;inset:0;width:100%;height:100%}
+#heat{opacity:.85}
+#over{cursor:default}
+#over .node{cursor:pointer}
+#over text{font:600 24px Rubik,sans-serif;paint-order:stroke;stroke:#fffffff0;stroke-width:6px;fill:#10222d}
+@keyframes pulse{from{r:16;opacity:.9}to{r:42;opacity:0}}
+.pulse{animation:pulse 1.6s ease-out infinite;fill:none;stroke:var(--coral);stroke-width:4}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:.6}html{scroll-behavior:auto}}
+.pick{position:absolute;inset:12px auto auto 12px!important;width:auto!important;height:auto!important;background:#fffffff2;color:#10222d;border-radius:12px;padding:10px 14px;font-size:14px;max-width:calc(100% - 24px);box-shadow:0 6px 20px #0003}
+.pick b{font-size:16px}
+.pick a{color:var(--sea);font-weight:600}
+.scale{margin:14px auto 0;width:min(100%,calc((100vh - 130px)*.75));min-width:min(100%,300px);font-size:13px}
+.bar{height:12px;border-radius:6px}
+.ticks{position:relative;height:18px}
+.ticks span{position:absolute;transform:translateX(-50%);opacity:.85}
+
+/* sections */
+section.s{padding:64px 0;border-top:1px solid var(--line)}
+.sub{color:var(--mute);max-width:70ch;margin:0 0 28px}
+.two{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+.rows{display:grid;gap:2px}
+.row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;padding:12px;border-radius:10px;border:0;background:none;color:inherit;text-align:start;width:100%;min-height:64px}
+.row:hover{background:var(--soft)}
+.row[aria-pressed=true]{background:var(--soft);box-shadow:inset -4px 0 0 var(--coral)}
+.row .nm b{display:block;font-weight:600}
+.row .nm small{color:var(--mute);font-size:13px}
+.meter{font-size:13px;color:var(--mute)}
+.meter .v{color:var(--ink);font-weight:600;font-size:15px}
+.track{position:relative;height:8px;background:var(--line);border-radius:4px;margin-top:4px}
+.track i{position:absolute;top:0;bottom:0;inset-inline-start:0;border-radius:4px}
+.track u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.6}
+.rhead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:14px;padding:0 12px 6px;font-size:13px;color:var(--mute)}
+.det h3{font-size:24px;margin-bottom:2px}
+.det .where{color:var(--mute);margin:0 0 14px;font-size:14px}
+.chart{width:100%;height:170px;display:block}
+.ctitle{font-size:14px;font-weight:600;margin:14px 0 0}
+.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.readings div{border-top:2px solid var(--line);padding-top:6px}
+.readings small{display:block;font-size:13px;color:var(--mute)}
+.readings b{font-size:20px;font-variant-numeric:tabular-nums}
+.over b{color:var(--coral)}
+svg,.scale,pre,textarea{direction:ltr}.fig b,.readings b,.big b{direction:ltr;text-align:right}.brk span:last-child{direction:ltr;text-align:left}.meter .v{unicode-bidi:isolate;direction:ltr}pre{text-align:left}code{unicode-bidi:isolate;direction:ltr}
+pre{background:var(--soft);border-radius:10px;padding:14px;font-size:13px;margin:0}
+.copy{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;min-height:44px;padding:0 14px;margin:0 0 8px}
+
+/* power */
+.pgrid{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.pgrid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td input{width:100%;max-width:90px;min-height:40px;border:1px solid var(--line);border-radius:6px;padding:0 8px;background:var(--bg);color:var(--ink);font-size:16px}
+.pin{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.pin label{font-size:14px;color:var(--mute)}
+.pin input{display:block;width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);color:var(--ink);font-size:16px;margin-top:4px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.big div{background:var(--sea);color:var(--sand);border-radius:12px;padding:14px}
+.big b{display:block;font-size:clamp(24px,3vw,34px);font-weight:800}
+.big small{font-size:13px;opacity:.85}
+.brk{display:grid;gap:8px;margin:0 0 18px}
+.brk div{display:grid;grid-template-columns:7em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
+.brk i{display:block;height:14px;border-radius:4px;background:var(--sea)}
+.brk i.hot{background:var(--coral)}
+.brk span:last-child{text-align:end;font-variant-numeric:tabular-nums}
+.f{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:15px;margin-bottom:8px}
+.f code{font-size:14px}
+.tip{border-inline-start:4px solid var(--coral);padding-block:4px;padding-inline-start:14px;margin:16px 0}
+
+/* system */
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:0 0 32px}
+.flow div{flex:1 1 150px;background:var(--soft);border-radius:12px;padding:14px;position:relative}
+.flow b{display:block}
+.flow small{color:var(--mute);font-size:13px}
+.flow div:nth-child(odd){background:var(--sea);color:var(--sand)}
+.flow div:nth-child(odd) small{color:#f4ead9cc}
+details{margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;min-height:140px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink);font:14px/1.5 ui-monospace,monospace}
+.btn{background:var(--coral);color:#fff;border:0;border-radius:8px;min-height:44px;padding:0 18px;font-weight:600;margin-top:8px}
+
+footer{background:var(--sea2);color:var(--sand);padding:36px 0;font-size:15px}
+footer p{margin:0 0 8px;max-width:80ch}
+footer .ar{font-size:17px}
+
+@media(max-width:600px){
+ .figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.figs .fig:last-child{grid-column:1/-1}
+ .row,.rhead{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row .nm{grid-column:1/-1}.rhead span:first-child{display:none}
+ .readings,.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .ctl{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#map">توأم <span>العقبة</span></a>
+  <nav class="scroll">
+   <a href="#map">الخريطة الحية</a><a href="#sensors">الحساسات</a><a href="#power">تصميم الطاقة</a><a href="#system">النظام</a><a href="#about">عن المشروع</a>
+  </nav>
+  <div class="status"><i class="dot" id="dot"></i><span id="mode">وضع المحاكاة</span></div>
+ </div>
+</header>
+
+<section class="hero" id="map">
+ <div class="wrap hgrid">
+  <div>
+   <p class="brand">كلية الهندسة / قسم هندسة الكهرباء / جامعة الزيتونة<br>التوأم الرقمي لمدينة العقبة · رصد جودة الهواء والضوضاء</p>
+   <h1 id="finding">جارِ قراءة المدينة…</h1>
+   <p class="lede">ستة أجهزة إنترنت أشياء تقيس الغبار والغازات والضوضاء في الميناء والمنطقة الصناعية ووسط البلد والفنادق الساحلية وحي سكني وعلى مركبة متحركة. حرّك الساعة أو غيّر الرياح والشاحنات والسفن، وشاهد كيف تستجيب المدينة.</p>
+   <div class="figs">
+    <div class="fig"><span class="k">متوسط PM2.5 بالمدينة</span><b id="f1">–</b><small id="f1s"></small></div>
+    <div class="fig"><span class="k">أسوأ متوسط 24 ساعة</span><b id="f2">–</b><small id="f2s"></small></div>
+    <div class="fig"><span class="k">الأعلى ضجيجاً الآن</span><b id="f3">–</b><small id="f3s"></small></div>
+   </div>
+   <p class="note" id="srcnote">القراءات محاكاة من نموذج للانبعاثات وانتشارها مع الرياح، إلى أن يتم توصيل الحساسات الحقيقية.</p>
+
+   <div class="panel">
+    <div class="clock">
+     <button class="play" id="play" aria-label="تشغيل اليوم">▶</button>
+     <input type="range" id="t" min="0" max="143" step="1" aria-label="الوقت">
+     <div class="tl" id="tl">00:00<small>بتوقيت العقبة</small></div>
+    </div>
+    <div class="seg" role="group" aria-label="طبقة الخريطة">
+     <button id="lpm" aria-pressed="true">غبار PM2.5</button><button id="ldb" aria-pressed="false">الضوضاء</button>
+    </div>
+   </div>
+
+   <div class="panel">
+    <p class="ph">سيناريو "ماذا لو"</p>
+    <div class="ctl">
+     <label>اتجاه الرياح (من)
+      <select id="wdir">
+       <option value="0">شمالية (الأكثر شيوعاً)</option><option value="45">شمالية شرقية</option><option value="90">شرقية</option><option value="135">جنوبية شرقية</option><option value="180">جنوبية</option><option value="225">جنوبية غربية</option><option value="270">غربية</option><option value="315">شمالية غربية</option>
+      </select></label>
+     <label>سرعة الرياح <b id="wsv"></b><input type="range" id="ws" min="1" max="14" step="1"></label>
+     <label>حركة الشاحنات <b id="trv"></b><input type="range" id="truck" min="20" max="250" step="10"></label>
+     <label>السفن على الرصيف <b id="shv"></b><input type="range" id="ships" min="0" max="6" step="1"></label>
+     <label class="chk"><input type="checkbox" id="dust"> عاصفة غبار صحراوية</label>
+     <div style="display:flex;align-items:center"><button class="ghost" id="reset">إعادة الضبط</button></div>
+    </div>
+   </div>
+
+   <div class="panel">
+    <p class="ph">التنبيهات حسب حدود منظمة الصحة العالمية (PM2.5 ‏15 µg/m³، الضوضاء 55 dB)</p>
+    <ul class="alerts" id="alerts"></ul>
+   </div>
+  </div>
+
+  <div>
+   <div class="mapbox" id="mapbox">
+    <svg id="base" viewBox="0 0 750 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <canvas id="heat" width="120" height="160" aria-hidden="true"></canvas>
+    <svg id="over" viewBox="0 0 750 1000" preserveAspectRatio="none" role="img" aria-label="خريطة العقبة مع أجهزة الاستشعار"></svg>
+    <div class="pick" id="pick"></div>
+   </div>
+   <div class="scale" id="scale"></div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="sensors">
+ <div class="wrap">
+  <h2>كل الأجهزة جنباً إلى جنب</h2>
+  <p class="sub">الأشرطة تُظهر القراءة في الوقت المختار، مع علامة عند حد منظمة الصحة العالمية. اختر جهازاً لترى يومه كاملاً والرسالة التي يرسلها للسحابة بالضبط.</p>
+  <div class="two">
+   <div>
+    <div class="rhead"><span>الجهاز</span><span>PM2.5 ‏(µg/m³)</span><span>الضوضاء (dB)</span></div>
+    <div class="rows" id="rows"></div>
+   </div>
+   <div class="det" id="det">
+    <h3 id="dname"></h3>
+    <p class="where" id="dwhere"></p>
+    <p class="ctitle">PM2.5 خلال 24 ساعة</p>
+    <svg class="chart" id="cpm"></svg>
+    <p class="ctitle">الضوضاء خلال 24 ساعة</p>
+    <svg class="chart" id="cdb"></svg>
+    <div class="readings" id="dread"></div>
+    <p class="ctitle" style="margin-bottom:8px">الرسالة التي يرسلها الجهاز (JSON عبر Wi-Fi)</p>
+    <button class="copy" id="copy">نسخ</button>
+    <pre id="payload"></pre>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="power">
+ <div class="wrap">
+  <h2>تصميم التغذية بالطاقة الشمسية</h2>
+  <p class="sub">كل جهاز يعمل بدون كهرباء الشبكة. غيّر التيارات أو الفترة بين القراءات أو ساعات الشمس، وسيتحدث حجم البطارية واللوح بنفس معادلات المشروع. القيم الابتدائية قيم نموذجية من الـ Datasheet، يجب التأكد منها حسب القطع المشتراة فعلاً.</p>
+  <div class="pgrid">
+   <div>
+    <table class="stack" id="ptab">
+     <thead><tr><th>القطعة</th><th>الجهد (V)</th><th>تيار التشغيل (mA)</th><th>تيار النوم (mA)</th><th>زمن التشغيل لكل قراءة (s)</th></tr></thead>
+     <tbody id="pbody"></tbody>
+    </table>
+    <div class="pin">
+     <label>قراءة كل (دقيقة)<input type="number" id="pint" min="1" max="120" step="1"></label>
+     <label>جهد البطارية (V)<input type="number" id="pbv" min="1" max="24" step="0.1"></label>
+     <label>أيام بدون شمس<input type="number" id="pdays" min="1" max="7" step="1"></label>
+     <label>عمق التفريغ DoD<input type="number" id="pdod" min="0.1" max="1" step="0.05"></label>
+     <label>ساعات الشمس الذروية<input type="number" id="psh" min="1" max="9" step="0.1"></label>
+     <label>كفاءة النظام η<input type="number" id="peta" min="0.3" max="1" step="0.05"></label>
+    </div>
+   </div>
+   <div>
+    <div class="big">
+     <div><small>الطاقة اليومية</small><b id="pE">–</b></div>
+     <div><small>البطارية</small><b id="pB">–</b></div>
+     <div><small>اللوح الشمسي</small><b id="pP">–</b></div>
+    </div>
+    <p class="ctitle" style="margin:0 0 8px">أين تذهب الطاقة كل يوم</p>
+    <div class="brk" id="pbrk"></div>
+    <div class="f" id="fE"></div>
+    <div class="f" id="fB"></div>
+    <div class="f" id="fP"></div>
+    <p class="tip" id="ptip"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="system">
+ <div class="wrap">
+  <h2>رحلة القراءة</h2>
+  <p class="sub">من الحساس على العمود إلى الخريطة في هذه الصفحة، بخمس خطوات.</p>
+  <div class="flow">
+   <div><b>1 · الحساسات</b><small>PMS5003 للغبار، MQ-135 للغازات، مايكروفون INMP441، و DHT22 للحرارة والرطوبة</small></div>
+   <div><b>2 · وسم الموقع GPS</b><small>NEO-6M يضيف خط العرض والطول والوقت لكل قراءة</small></div>
+   <div><b>3 · ESP32</b><small>يصحو، يقرأ، يحسب المعدل، يجهز رسالة واحدة، ثم ينام نوماً عميقاً لتوفير الطاقة</small></div>
+   <div><b>4 · Wi-Fi / LoRa ← السحابة</b><small>تُخزَّن الرسالة على ThingSpeak، قناة لكل جهاز، 8 حقول</small></div>
+   <div><b>5 · التوأم الرقمي</b><small>هذه الصفحة تسحب آخر القراءات، ترسم الخريطة، وتطلق التنبيهات</small></div>
+  </div>
+  <div class="two">
+   <div>
+    <h3>القطع في كل جهاز</h3>
+    <table class="stack">
+     <thead><tr><th>القطعة</th><th>الوظيفة</th></tr></thead>
+     <tbody>
+      <tr><td>ESP32</td><td>يقرأ كل الحساسات ويرسل البيانات عبر Wi-Fi</td></tr>
+      <tr><td>PMS5003</td><td>جزيئات PM2.5 و PM10 (عدّاد ليزري)</td></tr>
+      <tr><td>MQ-135</td><td>الغازات الضارة والدخان (حساس بسخان)</td></tr>
+      <tr><td>INMP441</td><td>مايكروفون رقمي I²S لقياس الضوضاء بالـ dB</td></tr>
+      <tr><td>DHT22</td><td>الحرارة والرطوبة</td></tr>
+      <tr><td>NEO-6M</td><td>الموقع والوقت عبر GPS</td></tr>
+      <tr><td>لوح شمسي + بطارية</td><td>تشغيل الجهاز بدون كهرباء الشبكة</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <div>
+    <h3>حقول ThingSpeak</h3>
+    <table class="stack">
+     <thead><tr><th>الحقل</th><th>القيمة</th><th>الوحدة</th></tr></thead>
+     <tbody>
+      <tr><td>field1</td><td>PM2.5</td><td>µg/m³</td></tr>
+      <tr><td>field2</td><td>PM10</td><td>µg/m³</td></tr>
+      <tr><td>field3</td><td>الغاز (MQ-135)</td><td>ppm مكافئ CO₂</td></tr>
+      <tr><td>field4</td><td>الضوضاء</td><td>dB</td></tr>
+      <tr><td>field5</td><td>الحرارة</td><td>°C</td></tr>
+      <tr><td>field6</td><td>الرطوبة</td><td>%</td></tr>
+      <tr><td>field7</td><td>خط العرض</td><td>°</td></tr>
+      <tr><td>field8</td><td>خط الطول</td><td>°</td></tr>
+      <tr><td>status</td><td>جهد البطارية</td><td>V</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+  <details>
+   <summary>تحميل قراءاتك الخاصة</summary>
+   <p class="sub" style="margin:8px 0">الصق القراءات بصيغة CSV، قراءة بكل سطر: <code>node,hour,pm25,noise</code>. أسماء الأجهزة: port (الميناء)، ind (الصناعية)، ctr (وسط البلد)، hot (الفنادق)، res (السكني). تحل مكان قيم المحاكاة لتلك الساعة، فتظهر بيانات التجربة الميدانية على الخريطة.</p>
+   <textarea id="csv" placeholder="port,8,32.5,67&#10;ctr,8,21,64"></textarea>
+   <button class="btn" id="apply">تطبيق القراءات</button> <span id="csvmsg"></span>
+  </details>
+ </div>
+</section>
+
+<footer id="about">
+ <div class="wrap">
+  <p class="ar"><b>نظام مراقبة تلوث الهواء والضوضاء بإنترنت الأشياء للمدن الذكية مع تحديد الموقع GPS</b> · دراسة حالة: مدينة العقبة</p>
+  <p><b>كلية الهندسة / قسم هندسة الكهرباء / جامعة الزيتونة</b></p>
+  <p>مشروع تخرج: ناصر خضر موسى ناصر، 2026. بالتعاون مع سلطة منطقة العقبة الاقتصادية الخاصة.</p>
+  <p>الحدود من منظمة الصحة العالمية: PM2.5 ‏15 µg/m³ (متوسط 24 ساعة) و 55 dB للمناطق السكنية نهاراً. مواقع الأجهزة تقريبية. إلى أن تبدأ الأجهزة الحقيقية بالإرسال، كل القيم في هذه الصفحة ناتجة عن نموذج محاكاة.</p>
+  <p lang="en" dir="ltr" style="opacity:.75;font-size:14px">IoT Air and Sound Pollution Monitoring System for Smart Cities with GPS Location Tagging · Case study: Aqaba</p>
+ </div>
+</footer>
+
+<script>
+{
+/* =====================================================================
+   CONFIG: put your ThingSpeak channel IDs here to switch to live data.
+   Leave a channel empty ("") to keep simulating that node.
+   ===================================================================== */
+const CONFIG = {
+  readKey: "",              // ThingSpeak READ API key (only if channels are private)
+  refreshSeconds: 60,       // how often to pull new readings
+  channels: { port:"", ind:"", ctr:"", hot:"", res:"", mob:"" }
+};
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- map projection: lon/lat -> SVG units (750 x 1000) ---------- */
+const W=750,H=1000,L0=34.92,L1=35.10,A0=29.36,A1=29.57,MPU=23.2; // metres per unit
+const X=o=>(o-L0)/(L1-L0)*W, Y=a=>(A1-a)/(A1-A0)*H;
+const P=a=>a.map(([o,l])=>X(o).toFixed(1)+','+Y(l).toFixed(1)).join(' ');
+const g=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+
+const COAST=[[34.92,29.546],[34.94,29.551],[34.96,29.553],[34.975,29.551],[34.985,29.547],[34.995,29.540],[35.003,29.531],[35.006,29.523],[35.004,29.514],[34.998,29.503],[34.992,29.490],[34.987,29.476],[34.982,29.462],[34.978,29.448],[34.975,29.432],[34.973,29.415],[34.971,29.398],[34.968,29.382],[34.964,29.368],[34.962,29.36]];
+const ROADS={
+ coastN:[[35.006,29.545],[35.011,29.531],[35.010,29.515],[35.003,29.500]],
+ coastS:[[35.003,29.500],[34.996,29.480],[34.990,29.460],[34.986,29.440],[34.983,29.420],[34.980,29.400],[34.977,29.380],[34.973,29.360]],
+ hwy:[[35.011,29.531],[35.030,29.537],[35.050,29.549],[35.072,29.561],[35.10,29.570]],
+ ring:[[34.995,29.548],[35.015,29.546],[35.035,29.535],[35.040,29.515],[35.028,29.498],[35.003,29.500]],
+ link:[[34.990,29.458],[35.020,29.452],[35.050,29.445],[35.080,29.438],[35.10,29.432]]
+};
+const NODES=[
+ {id:'port',name:'منطقة الميناء',sub:'بوابة محطة الحاويات',why:'السفن وحركة الشاحنات',lon:34.983,lat:29.450,coast:1,dev:'AQ-01'},
+ {id:'ind',name:'المنطقة الصناعية',sub:'المنطقة الصناعية الجنوبية',why:'انبعاثات الغبار والغازات',lon:34.984,lat:29.372,coast:1,dev:'AQ-02'},
+ {id:'ctr',name:'وسط المدينة',sub:'وسط البلد',why:'ضجيج المرور والازدحام',lon:35.012,lat:29.526,dev:'AQ-03'},
+ {id:'hot',name:'الفنادق الساحلية',sub:'الشاطئ الجنوبي',why:'السياح والزوار',lon:34.977,lat:29.414,coast:1,dev:'AQ-04'},
+ {id:'res',name:'منطقة سكنية',sub:'الأحياء الشمالية الشرقية',why:'التأثير على السكان',lon:35.032,lat:29.542,dev:'AQ-05'},
+ {id:'mob',name:'الجهاز المتنقل',sub:'مسار محاكى على مركبة',why:'مسح شوارع مختلفة',mob:1,dev:'AQ-06'}
+];
+const ROUTE=[[35.012,29.526],[35.030,29.533],[35.038,29.516],[35.026,29.500],[35.003,29.500],[34.994,29.475],[34.988,29.458],[34.996,29.480],[35.006,29.505],[35.012,29.526]];
+
+/* ---------- emission sources (the "physics" of the twin) ---------- */
+function along(line,step){const out=[];for(let i=0;i<line.length-1;i++){const ax=X(line[i][0]),ay=Y(line[i][1]),bx=X(line[i+1][0]),by=Y(line[i+1][1]);const n=Math.max(1,Math.round(Math.hypot(bx-ax,by-ay)/step));for(let j=0;j<n;j++)out.push({x:ax+(bx-ax)*j/n,y:ay+(by-ay)*j/n})}return out}
+const EM=[
+ {x:X(34.981),y:Y(29.455),k:'port',pm:6,db:92},
+ {x:X(34.983),y:Y(29.468),k:'port',pm:3,db:88},
+ {x:X(34.983),y:Y(29.378),k:'ind',pm:10,db:90},
+ {x:X(34.990),y:Y(29.372),k:'ind',pm:6,db:86}
+];
+along(ROADS.coastS,25).concat(along(ROADS.link,25)).forEach(p=>EM.push({...p,k:'truck',pm:0.9,db:86}));
+along(ROADS.coastN,25).concat(along(ROADS.ring,25),along(ROADS.hwy,25)).forEach(p=>EM.push({...p,k:'car',pm:0.7,db:84}));
+
+/* route geometry for the mobile node */
+const RXY=ROUTE.map(([o,l])=>[X(o),Y(l)]);const RLEN=[0];for(let i=1;i<RXY.length;i++)RLEN.push(RLEN[i-1]+Math.hypot(RXY[i][0]-RXY[i-1][0],RXY[i][1]-RXY[i-1][1]));
+function routeAt(f){const d=f*RLEN[RLEN.length-1];let i=1;while(i<RLEN.length-1&&RLEN[i]<d)i++;const t=(d-RLEN[i-1])/(RLEN[i]-RLEN[i-1]||1);return[RXY[i-1][0]+(RXY[i][0]-RXY[i-1][0])*t,RXY[i-1][1]+(RXY[i][1]-RXY[i-1][1])*t]}
+
+/* ---------- state ---------- */
+const DEF={wdir:0,ws:4,truck:100,ships:3,dust:false};
+const COMP=[
+ {n:'ESP32',v:3.3,a:160,s:0.01,t:20},
+ {n:'PMS5003',v:5,a:100,s:0.2,t:35},
+ {n:'MQ-135',v:5,a:150,s:0,t:60},
+ {n:'INMP441',v:3.3,a:1.4,s:0,t:10},
+ {n:'DHT22',v:3.3,a:1.5,s:0.05,t:3},
+ {n:'NEO-6M',v:3.3,a:45,s:0,t:30}
+];
+let S, OV={}, LIVE={}, hist=[], timer=null;
+
+function aqabaNow(){const d=new Date();return Math.round(((d.getUTCHours()+3+d.getUTCMinutes()/60)%24)*6)%144}
+
+/* how strong each source type is at hour h under the current scenario */
+function rates(h){const day=h>=7&&h<23?1:0;return{
+ car:Math.min(1,0.1+0.55*g(h,8,1.4)+0.7*g(h,18,2.6)+0.35*g(h,13,3)),
+ truck:(0.25+0.75*(h>=6&&h<=20?1:0)*(0.75+0.25*g(h,11,3)))*S.truck/100,
+ port:(0.3+0.2*S.ships)*(0.85+0.15*day),
+ ind:0.9+0.1*g(h,12,4),
+ mix:1+0.45*g(h,6,2.2)+0.25*g(h,22,2.5)-0.2*g(h,14,3),
+ bg:10+Math.max(0,S.ws-7)*3+(S.dust?70:0)+1.5*g(h,7,3),
+ dbg:36+9*day}}
+function wind(){const th=S.wdir*Math.PI/180;return{dx:-Math.sin(th),dy:Math.cos(th),iso:1/(1+S.ws*0.6),amp:1/Math.sqrt(S.ws)}}
+
+/* PM2.5 at a point: Gaussian plume blown downwind + calm-air spread + background */
+function pmAt(x,y,R,w){let v=0;for(const e of EM){const q=e.pm*R[e.k];if(q<=0)continue;
+ const rx=(x-e.x)*MPU,ry=(y-e.y)*MPU,d=rx*w.dx+ry*w.dy,c=rx*w.dy-ry*w.dx;
+ let f=w.iso*1.6*Math.exp(-(rx*rx+ry*ry)/245000);
+ if(d>0){const sg=60+0.1*d;f+=(1-w.iso)*(300/sg)*Math.exp(-c*c/(2*sg*sg))*2.2*w.amp}
+ v+=q*f}return v*R.mix+R.bg}
+/* Noise at a point: each source spreads out (−6 dB per doubling) and levels add as energy */
+function dbAt(x,y,R){let E=10**(R.dbg/10);for(const e of EM){const f=R[e.k];if(f<=0)continue;
+ const r=Math.max(60,Math.hypot(x-e.x,y-e.y)*MPU);if(r>5000)continue;
+ E+=10**((e.db+10*Math.log10(f)-20*Math.log10(r/10)-0.004*r)/10)}return 10*Math.log10(E)}
+
+function rnd(i,k,j){const s=Math.sin((i+1)*12.9898+k*78.233+j*37.719)*43758.5453;return(s-Math.floor(s))*2-1}
+
+/* one full reading for node i at time-step k (0..143, every 10 minutes) */
+function read(i,k){const n=NODES[i],h=k/6;const[x,y]=n.mob?routeAt((k%6)/6):[X(n.lon),Y(n.lat)];
+ const R=rates(h),w=wind();
+ let pm=pmAt(x,y,R,w)*(1+0.07*rnd(i,k,1)),db=dbAt(x,y,R)+1.2*rnd(i,k,2);
+ const ov=OV[n.id]&&OV[n.id][Math.floor(h)];if(ov){pm=ov.pm;db=ov.db}
+ const t=14.5+9*g(h,14,4.2)-(n.coast?0.8:0)+0.3*rnd(i,k,3);
+ const rh=Math.max(15,Math.min(90,64-1.8*(t-14)+(n.coast?6:0)-(S.dust?8:0)));
+ const sun=Math.max(0,Math.sin(Math.PI*(h-6.5)/11))*(S.dust?0.45:1);
+ return{pm,pm10:pm*(1.8+(S.dust?0.9:0)+(n.id==='ind'?0.5:0)),gas:415+6*Math.max(0,pm-R.bg)+Math.max(0,db-45)*1.5+8*rnd(i,k,4),db,t,rh,
+  solar:1.6*sun,batt:3.55+0.55*Math.max(0,Math.min(1,0.6+0.35*Math.sin(2*Math.PI*(h-10.5)/24)-(S.dust?0.1:0))),
+  lon:L0+x/W*(L1-L0),lat:A1-y/H*(A1-A0),x,y}}
+
+function rebuild(){hist=NODES.map((n,i)=>LIVE[n.id]||Array.from({length:144},(_,k)=>read(i,k)));}
+
+/* ---------- colour scales ---------- */
+const PMS=[[0,[47,174,143,0]],[8,[47,174,143,60]],[15,[242,214,72,140]],[35,[246,140,52,180]],[55,[222,58,48,200]],[100,[130,36,110,215]]];
+const DBS=[[40,[47,174,143,0]],[50,[47,174,143,70]],[55,[242,214,72,140]],[65,[246,140,52,180]],[75,[222,58,48,200]],[85,[130,36,110,215]]];
+function ramp(st,v){if(v<=st[0][0])return st[0][1];for(let i=1;i<st.length;i++)if(v<=st[i][0]){const[a,ca]=st[i-1],[b,cb]=st[i],t=(v-a)/(b-a);return ca.map((c,j)=>c+(cb[j]-c)*t)}return st[st.length-1][1]}
+const solid=(st,v)=>{const c=ramp(st,v);return`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`};
+const fmt=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
+
+/* ---------- base map (drawn once) ---------- */
+function drawBase(){
+ const water=P(COAST)+' '+P([[34.92,29.36]]);
+ const city=P([[34.99,29.549],[35.0,29.556],[35.045,29.556],[35.05,29.53],[35.042,29.505],[35.012,29.494],[35.004,29.505],[35.008,29.522],[35.0,29.537]]);
+ const mtn=P([[35.048,29.50],[35.062,29.528],[35.10,29.53],[35.10,29.36],[34.99,29.36],[34.993,29.40],[35.0,29.44],[35.03,29.47]]);
+ const ridges=[[[35.06,29.50],[35.075,29.47],[35.07,29.43],[35.085,29.39]],[[35.02,29.46],[35.03,29.43],[35.02,29.40],[35.035,29.37]],[[35.085,29.52],[35.095,29.48]]];
+ const port=P([[34.980,29.446],[34.990,29.446],[34.993,29.470],[34.983,29.471]]);
+ const ind=P([[34.975,29.368],[34.997,29.366],[35.0,29.392],[34.978,29.394]]);
+ const jet=[[[34.980,29.452],[34.972,29.452],[34.972,29.456],[34.981,29.456]],[[34.981,29.463],[34.974,29.463],[34.974,29.466],[34.982,29.466]],[[34.976,29.376],[34.966,29.376],[34.966,29.379],[34.976,29.379]]];
+ const road=(l,wd,c)=>`<polyline points="${P(l)}" fill="none" stroke="${c}" stroke-width="${wd}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const lab=(t,o,l,sz,c,rot)=>`<text x="${X(o)}" y="${Y(l)}" font-size="${sz}" fill="${c}" font-family="Rubik,sans-serif" font-weight="600" text-anchor="middle"${rot?` transform="rotate(${rot} ${X(o)} ${Y(l)})"`:''}>${t}</text>`;
+ $('base').innerHTML=`
+ <rect width="750" height="1000" fill="#efe2cb"/>
+ <polygon points="${mtn}" fill="#dcb592"/>
+ ${ridges.map(r=>`<polyline points="${P(r)}" fill="none" stroke="#c4946c" stroke-width="5" stroke-linecap="round"/>`).join('')}
+ <polygon points="${city}" fill="#e4d3b6"/>
+ <polygon points="${port}" fill="#c9c3b6"/><polygon points="${ind}" fill="#cbbfae"/>
+ <polygon points="${water}" fill="#3f93bd"/>
+ ${jet.map(j=>`<polygon points="${P(j)}" fill="#c9c3b6"/>`).join('')}
+ <polyline points="${P([[34.979,29.549],[34.99,29.57]])}" stroke="#7d6a55" stroke-width="2" stroke-dasharray="8 6" fill="none"/>
+ ${road(ROADS.coastN,7,'#fff')}${road(ROADS.coastS,7,'#fff')}${road(ROADS.hwy,7,'#fff')}${road(ROADS.ring,5,'#fffc')}${road(ROADS.link,6,'#fff')}
+ ${lab('خليج العقبة',34.948,29.44,36,'#d7ecf6',-76)}
+ ${lab('العقبة',35.03,29.508,34,'#7a5a3c')}
+ ${lab('الجبال',35.068,29.45,26,'#8f6643',-70)}
+ ${lab('الميناء',34.999,29.478,22,'#5b5246')}
+ ${lab('الطريق الصحراوي 15',35.065,29.574,20,'#7a5a3c')}
+ ${lab('↓ الحدود السعودية',35.045,29.364,20,'#7a5a3c')}
+ <g transform="translate(40,950)"><rect width="86" height="8" fill="#10222d"/><rect width="43" height="8" fill="#fff"/><text y="-8" font-size="18" fill="#10222d" font-family="Rubik,sans-serif">2 كم</text></g>`;
+}
+
+/* ---------- heat map layer ---------- */
+const ctx=$('heat').getContext('2d'),NX=120,NY=160,img=ctx.createImageData(NX,NY);
+function drawHeat(k){const h=k/6,R=rates(h),w=wind(),pm=S.layer==='pm',st=pm?PMS:DBS,d=img.data;
+ for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const x=(i+.5)*W/NX,y=(j+.5)*H/NY,v=pm?pmAt(x,y,R,w):dbAt(x,y,R),c=ramp(st,v),o=(j*NX+i)*4;d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=c[3]}
+ ctx.putImageData(img,0,0)}
+
+/* ---------- overlay: nodes, mobile trail, wind ---------- */
+function drawOver(k){const pm=S.layer==='pm',st=pm?PMS:DBS;let s='';
+ const m=NODES.findIndex(n=>n.mob);
+ for(let b=12;b>=1;b--){const r=hist[m][(k-b+144)%144];s+=`<circle cx="${r.x}" cy="${r.y}" r="6" fill="${solid(st,pm?r.pm:r.db)}" opacity="${1-b/14}"/>`}
+ NODES.forEach((n,i)=>{const r=hist[i][k],v=pm?r.pm:r.db,bad=r.pm>15||r.db>55,sel=S.sel===n.id;
+  const left=r.x>560;
+  s+=`<g class="node" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.name)}">
+   ${(pm?r.pm>15:r.db>55)?`<circle class="pulse" cx="${r.x}" cy="${r.y}" r="16"/>`:''}
+   <circle cx="${r.x}" cy="${r.y}" r="${sel?20:16}" fill="${solid(st,v)}" stroke="${sel?'#10222d':'#fff'}" stroke-width="${sel?6:4}"/>
+   <text x="${r.x+(left?-26:26)}" y="${r.y-4}" text-anchor="${left?'end':'start'}">${esc(n.name)}</text>
+   <text x="${r.x+(left?-26:26)}" y="${r.y+24}" text-anchor="${left?'end':'start'}" style="font-weight:800">${pm?r.pm.toFixed(0)+' µg/m³':r.db.toFixed(0)+' dB'}</text></g>`});
+ const a=S.wdir;s+=`<g transform="translate(90,330)"><circle r="44" fill="#ffffffd9"/><g transform="rotate(${a})"><path d="M0,-30 L9,6 L0,0 L-9,6Z" fill="#10222d" transform="rotate(180)"/></g><text y="72" text-anchor="middle" style="font-size:20px">الرياح ${S.ws} م/ث</text></g>`;
+ $('over').innerHTML=s}
+
+/* ---------- side panel, figures, alerts ---------- */
+function drawSide(k){const now=hist.map(a=>a[k]),pm=S.layer==='pm';
+ const nPm=now.filter(r=>r.pm>15).length,nDb=now.filter(r=>r.db>55).length,t=fmt(k/6);
+ $('finding').textContent=pm?(nPm?`${nPm} من 6 أجهزة تقرأ غباراً فوق حد منظمة الصحة العالمية الساعة ${t}`:`كل الأجهزة الستة ضمن حد الغبار الساعة ${t}`):(nDb?`${nDb} من 6 أجهزة تسجل ضجيجاً أعلى من 55 dB الساعة ${t}`:`المدينة كلها أهدأ من 55 dB الساعة ${t}`);
+ const mean=now.reduce((a,r)=>a+r.pm,0)/6;$('f1').textContent=mean.toFixed(0)+' µg/m³';$('f1s').textContent=(mean/15).toFixed(1)+'× حد منظمة الصحة';
+ const m24=hist.map(a=>a.reduce((s,r)=>s+r.pm,0)/a.length),wi=m24.indexOf(Math.max(...m24));
+ $('f2').textContent=m24[wi].toFixed(0)+' µg/m³';$('f2s').textContent=NODES[wi].name;
+ const li=now.reduce((b,r,i)=>r.db>now[b].db?i:b,0);$('f3').textContent=now[li].db.toFixed(0)+' dB';$('f3s').textContent=NODES[li].name;
+ const al=now.map((r,i)=>({i,r,sev:Math.max(r.pm/15,(r.db-55)/10+1)})).filter(a=>a.r.pm>15||a.r.db>55).sort((a,b)=>b.sev-a.sev);
+ $('alerts').innerHTML=al.length?al.map(({i,r})=>{const p=[];if(r.pm>15)p.push(`<bdi>PM2.5 ${r.pm.toFixed(0)} µg/m³ (${(r.pm/15).toFixed(1)}×)</bdi>`);if(r.db>55)p.push(`ضوضاء <bdi>${r.db.toFixed(0)} dB</bdi>`);return`<li><i>تنبيه</i><span><b>${esc(NODES[i].name)}</b> · ${p.join('، ')}</span></li>`}).join(''):'<li><i class="okk">سليم</i><span>لا يوجد أي جهاز فوق الحد حالياً.</span></li>';
+ $('tl').firstChild.textContent=t;
+ const si=NODES.findIndex(n=>n.id===S.sel),sr=now[si];
+ $('pick').innerHTML=`<b>${esc(NODES[si].name)}</b><br><bdi>PM2.5 ${sr.pm.toFixed(1)} µg/m³</bdi> · <bdi>${sr.db.toFixed(0)} dB</bdi> · <a href="#sensors">التفاصيل ↓</a>`;
+ const st=pm?PMS:DBS,lo=pm?0:40,hi=pm?100:85,tk=pm?[0,15,35,55,100]:[40,55,65,75,85];
+ $('scale').innerHTML=`<div class="bar" style="background:linear-gradient(90deg,${Array.from({length:11},(_,j)=>{const c=ramp(st,lo+(hi-lo)*j/10);return`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${Math.max(.25,c[3]/215)})`}).join(',')})"></div><div class="ticks">${tk.map(v=>`<span style="left:${(v-lo)/(hi-lo)*100}%">${v}${v===tk[1]?' حد WHO':''}</span>`).join('')}</div><div style="text-align:end;opacity:.8">${pm?'PM2.5 µg/m³':'الضوضاء dB'}</div>`;
+}
+
+/* ---------- sensors list and detail ---------- */
+function drawRows(k){$('rows').innerHTML=NODES.map((n,i)=>{const r=hist[i][k];
+ const bar=(v,lo,hi,lim,st)=>`<div class="track"><i style="width:${Math.max(2,Math.min(100,(v-lo)/(hi-lo)*100))}%;background:${solid(st,v)}"></i><u style="left:${(lim-lo)/(hi-lo)*100}%"></u></div>`;
+ return`<button class="row" data-id="${n.id}" aria-pressed="${S.sel===n.id}"><span class="nm"><b>${esc(n.name)}${LIVE[n.id]?' · مباشر':''}</b><small>${esc(n.why)}</small></span>
+ <span class="meter"><span class="v">${r.pm.toFixed(1)}</span> ${bar(r.pm,0,60,15,PMS)}</span>
+ <span class="meter"><span class="v">${r.db.toFixed(0)}</span> ${bar(r.db,30,85,55,DBS)}</span></button>`}).join('')}
+
+function chart(svg,vals,o){const w=svg.clientWidth||600,h=170,pl=36,pr=10,pt=10,pb=24;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ const n=vals.length,xs=i=>pl+(w-pl-pr)*i/(n-1),ys=v=>pt+(h-pt-pb)*(1-(Math.min(Math.max(v,o.min),o.max)-o.min)/(o.max-o.min));
+ const line=vals.map((v,i)=>`${i?'L':'M'}${xs(i).toFixed(1)},${ys(v).toFixed(1)}`).join('');
+ const yt=o.ticks.map(v=>`<line x1="${pl}" x2="${w-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${ys(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text>`).join('');
+ const xt=[0,6,12,18,24].map(hh=>`<text x="${xs(Math.min(n-1,hh*6))}" y="${h-6}" text-anchor="middle" font-size="12" fill="var(--mute)">${String(hh).padStart(2,'0')}:00</text>`).join('');
+ svg.innerHTML=`${yt}${xt}<path d="${line}L${xs(n-1)},${ys(o.min)}L${xs(0)},${ys(o.min)}Z" fill="${o.col}" opacity=".12"/><path d="${line}" fill="none" stroke="${o.col}" stroke-width="2.5"/>
+ <line x1="${pl}" x2="${w-pr}" y1="${ys(o.lim)}" y2="${ys(o.lim)}" stroke="var(--coral)" stroke-dasharray="6 4" stroke-width="2"/><text x="${w-pr}" y="${ys(o.lim)-6}" text-anchor="end" font-size="12" fill="var(--coral)">حد WHO ${o.lim}</text>
+ <line x1="${xs(o.k)}" x2="${xs(o.k)}" y1="${pt}" y2="${h-pb}" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${xs(o.k)}" cy="${ys(vals[o.k])}" r="5" fill="${o.col}" stroke="var(--bg)" stroke-width="2"/>`}
+
+function drawDet(k){const i=NODES.findIndex(n=>n.id===S.sel),n=NODES[i],a=hist[i],r=a[k];
+ $('dname').textContent=n.name;$('dwhere').textContent=`${n.sub} · ${n.why} · الجهاز ${n.dev}${LIVE[n.id]?' · بيانات مباشرة':''}`;
+ const pmv=a.map(x=>x.pm),dbv=a.map(x=>x.db),mx=Math.max(60,Math.ceil(Math.max(...pmv)/20)*20);
+ chart($('cpm'),pmv,{min:0,max:mx,lim:15,col:'#e0703a',k,ticks:[0,mx/2,mx]});
+ chart($('cdb'),dbv,{min:30,max:85,lim:55,col:'#0b4a68',k,ticks:[30,55,85]});
+ const m24=pmv.reduce((s,v)=>s+v,0)/pmv.length;
+ const it=[['PM2.5',r.pm.toFixed(1)+' µg/m³',r.pm>15],['PM10',r.pm10.toFixed(0)+' µg/m³',r.pm10>45],['متوسط 24 ساعة PM2.5',m24.toFixed(1)+' µg/m³',m24>15],['الضوضاء',r.db.toFixed(1)+' dB',r.db>55],['الغاز (MQ-135)',r.gas.toFixed(0)+' ppm',r.gas>1000],['الحرارة',r.t.toFixed(1)+' °C'],['الرطوبة',r.rh.toFixed(0)+' %'],['GPS',r.lat.toFixed(4)+', '+r.lon.toFixed(4)],['البطارية',r.batt.toFixed(2)+' V']];
+ $('dread').innerHTML=it.map(([a,b,o])=>`<div class="${o?'over':''}"><small>${a}</small><b>${esc(b)}</b></div>`).join('');
+ const d=new Date();const ts=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T${fmt(k/6)}:00+03:00`;
+ $('payload').textContent=JSON.stringify({device:n.dev,ts,lat:+r.lat.toFixed(5),lon:+r.lon.toFixed(5),pm25:+r.pm.toFixed(1),pm10:+r.pm10.toFixed(1),gas_ppm:Math.round(r.gas),noise_db:+r.db.toFixed(1),temp_c:+r.t.toFixed(1),rh:Math.round(r.rh),batt_v:+r.batt.toFixed(2)},null,2)}
+
+/* ---------- power calculator: E = Σ V·I·t, Battery = E·Days/(V·DoD), Panel = E/(PSH·η) ---------- */
+function drawPowerTable(){$('pbody').innerHTML=S.pw.c.map((c,i)=>`<tr><td><b>${esc(c.n)}</b></td>${['v','a','s','t'].map(f=>`<td><input type="number" step="any" min="0" id="pc-${i}-${f}" data-i="${i}" data-f="${f}" value="${c[f]}" aria-label="${esc(c.n)} ${f}"></td>`).join('')}</tr>`).join('');
+ [['pint','int'],['pbv','bv'],['pdays','days'],['pdod','dod'],['psh','psh'],['peta','eta']].forEach(([id,f])=>$(id).value=S.pw[f])}
+function calcPower(){const p=S.pw,cyc=1440/Math.max(1,p.int);
+ const parts=p.c.map(c=>{const on=Math.min(86400,cyc*c.t),off=86400-on;return{n:c.n,wh:c.v*(c.a*on+c.s*off)/1000/3600}});
+ const E=parts.reduce((s,x)=>s+x.wh,0),B=E*p.days/(p.bv*p.dod),Pw=E/(p.psh*p.eta);
+ $('pE').textContent=E.toFixed(2)+' Wh';$('pB').textContent=B.toFixed(2)+' Ah';$('pP').textContent=Pw.toFixed(2)+' W';
+ const mx=Math.max(...parts.map(x=>x.wh)),top=parts.findIndex(x=>x.wh===mx);
+ $('pbrk').innerHTML=parts.map((x,i)=>`<div><span>${esc(x.n)}</span><i class="${i===top?'hot':''}" style="width:${Math.max(1,x.wh/mx*100)}%"></i><span>${x.wh.toFixed(2)} Wh</span></div>`).join('');
+ $('fE').innerHTML=`الطاقة اليومية: <code>E = Σ V × I × t = ${E.toFixed(2)} Wh</code> (${cyc.toFixed(0)} قراءة باليوم)`;
+ $('fB').innerHTML=`البطارية: <code>(E × Days) / (V × DoD) = (${E.toFixed(2)} × ${p.days}) / (${p.bv} × ${p.dod}) = ${B.toFixed(2)} Ah</code> ← <b>${Math.ceil(B/3.4)}</b> خلية 18650 ‏(3.4 Ah) على التوازي`;
+ const std=[1,2,3,5,6,10,20,30,50].find(v=>v>=Pw*1.3)||Math.ceil(Pw*1.3);
+ $('fP').innerHTML=`اللوح الشمسي: <code>E / (PSH × η) = ${E.toFixed(2)} / (${p.psh} × ${p.eta}) = ${Pw.toFixed(2)} W</code> ← اختر لوح <b>${std} W</b> (هامش 30% بسبب الغبار على اللوح)`;
+ $('ptip').textContent=`${parts[top].n} يستهلك ${(mx/E*100).toFixed(0)}% من الطاقة اليومية. `+(parts[top].n==='MQ-135'?'السخان هو أكبر حمل: شغّله عبر MOSFET فقط وقت القراءة، أو اقرأ الغازات بشكل أقل تكراراً من الغبار والضوضاء.':'تقليل زمن تشغيله لكل قراءة هو أسرع طريقة لتصغير البطارية واللوح.')}
+
+/* ---------- live data from ThingSpeak (works when the site is hosted online) ---------- */
+async function pullLive(){const ids=Object.entries(CONFIG.channels).filter(([,v])=>v);if(!ids.length)return;
+ let ok=0;for(const[id,ch]of ids){try{
+  const u=`https://api.thingspeak.com/channels/${encodeURIComponent(ch)}/feeds.json?results=144${CONFIG.readKey?'&api_key='+encodeURIComponent(CONFIG.readKey):''}`;
+  const j=await(await fetch(u)).json();const f=j.feeds||[];if(!f.length)continue;
+  const i=NODES.findIndex(n=>n.id===id),base=hist[i]?hist[i].slice():Array.from({length:144},(_,k)=>read(i,k));
+  for(const e of f){const d=new Date(e.created_at),k=Math.floor(((d.getUTCHours()+3)%24*60+d.getUTCMinutes())/10);
+   const num=v=>v==null||v===''?NaN:+v,lat=num(e.field7),lon=num(e.field8);
+   const r={...base[k],pm:num(e.field1),pm10:num(e.field2),gas:num(e.field3),db:num(e.field4),t:num(e.field5),rh:num(e.field6),batt:num(e.status)||base[k].batt};
+   if(isFinite(lat)&&isFinite(lon)&&lat>A0&&lat<A1&&lon>L0&&lon<L1){r.lat=lat;r.lon=lon;r.x=X(lon);r.y=Y(lat)}
+   if(isFinite(r.pm)&&isFinite(r.db))base[k]=r}
+  LIVE[id]=base;ok++}catch(e){}}
+ if(ok){$('dot').classList.add('live');$('mode').textContent=`مباشر · ${ok} جهاز`;$('srcnote').textContent=`${ok} جهاز يرسل قراءات حقيقية، والباقي محاكاة.`;rebuild();update(true)}}
+
+/* ---------- update loop ---------- */
+function update(full){const k=S.k;if(full)rebuild();drawHeat(k);drawOver(k);drawSide(k);drawRows(k);drawDet(k);
+ $('t').value=k;$('wdir').value=S.wdir;$('ws').value=S.ws;$('truck').value=S.truck;$('ships').value=S.ships;$('dust').checked=S.dust;
+ $('wsv').textContent=S.ws+' م/ث';$('trv').textContent=S.truck+'%';$('shv').textContent=S.ships;
+ $('lpm').setAttribute('aria-pressed',S.layer==='pm');$('ldb').setAttribute('aria-pressed',S.layer==='db')}
+
+function select(id){if(!id)return;S.sel=id;update(false)}
+
+function start(d){
+ S=Object.assign({k:aqabaNow(),layer:'pm',sel:'port',...DEF,pw:{c:COMP.map(c=>({...c})),int:10,bv:3.7,days:2,dod:0.8,psh:6.5,eta:0.75},csv:''},d||{});
+ if(S.csv){$('csv').value=S.csv;parseCsv(S.csv)}
+ drawBase();drawPowerTable();calcPower();update(true);
+ window.claude?.hot?.snapshot?.(()=>S);
+ pullLive();if(Object.values(CONFIG.channels).some(v=>v))setInterval(pullLive,CONFIG.refreshSeconds*1000);
+}
+function parseCsv(txt){OV={};let n=0;for(const ln of txt.split(/\r?\n/)){const[a,b,c,e]=ln.split(',').map(s=>s.trim());const h=parseInt(b,10),pm=parseFloat(c),db=parseFloat(e);
+ if(NODES.some(x=>x.id===a&&!x.mob)&&h>=0&&h<24&&isFinite(pm)&&isFinite(db)){(OV[a]=OV[a]||{})[h]={pm,db};n++}}return n}
+
+/* events */
+$('t').addEventListener('input',e=>{S.k=+e.target.value;update(false)});
+$('play').addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='▶';$('play').ariaLabel='تشغيل اليوم'}else{timer=setInterval(()=>{S.k=(S.k+1)%144;update(false)},280);$('play').textContent='❚❚';$('play').ariaLabel='إيقاف مؤقت'}});
+$('lpm').addEventListener('click',()=>{S.layer='pm';update(false)});
+$('ldb').addEventListener('click',()=>{S.layer='db';update(false)});
+[['wdir',v=>+v],['ws',v=>+v],['truck',v=>+v],['ships',v=>+v]].forEach(([id,f])=>$(id).addEventListener('input',e=>{S[id]=f(e.target.value);update(true)}));
+$('dust').addEventListener('change',e=>{S.dust=e.target.checked;update(true)});
+$('reset').addEventListener('click',()=>{Object.assign(S,DEF);update(true)});
+$('over').addEventListener('click',e=>select(e.target.closest('.node')?.dataset.id));
+$('over').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(e.target.closest('.node')?.dataset.id)}});
+$('rows').addEventListener('click',e=>select(e.target.closest('.row')?.dataset.id));
+$('pbody').addEventListener('input',e=>{const t=e.target;if(!t.dataset.f)return;const v=parseFloat(t.value);if(isFinite(v)){S.pw.c[t.dataset.i][t.dataset.f]=v;calcPower()}});
+[['pint','int'],['pbv','bv'],['pdays','days'],['pdod','dod'],['psh','psh'],['peta','eta']].forEach(([id,f])=>$(id).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(isFinite(v)&&v>0){S.pw[f]=v;calcPower()}}));
+$('apply').addEventListener('click',()=>{S.csv=$('csv').value;const n=parseCsv(S.csv);$('csvmsg').textContent=n?`تم تطبيق ${n} قراءة.`:'لم يتم العثور على أسطر صحيحة. استخدم الصيغة node,hour,pm25,noise';update(true)});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('payload').textContent);$('copy').textContent='تم النسخ'}catch(e){$('copy').textContent='حدد النص لنسخه'}setTimeout(()=>$('copy').textContent='نسخ',1800)});
+const ro=new ResizeObserver(()=>S&&drawDet(S.k));ro.observe($('cpm'));
+
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
